@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block contenido %}
+
+{% import "_macros.html" as macros %}
+<h1>Figuras</h1>
+
+<form action="/figuras" method="post">
+
+
+    <div class="mb-3">
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="figura" id="radioCirculo" value="circulo">
+            <label class="form-check-label" for="radioCirculo">Círculo</label>
+        </div>
+
+         <div class="form-check">
+            <input class="form-check-input" type="radio" name="figura" id="radioPentagono" value="pentagono">
+            <label class="form-check-label" for="radioPentagono">Pentágono</label>
+        </div>
+        
+
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="figura" id="radioRectangulo" value="rectangulo" required>
+            <label class="form-check-label" for="radioRectangulo">Rectángulo</label>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="figura" id="radioTriangulo" value="triangulo">
+            <label class="form-check-label" for="radioTriangulo">Triángulo </label>
+        </div>
+    </div>
+        
+    <h2>Valores</h2>
+    {{ macros.campo1('base', 'Ingrese el valor', 'number') }}
+
+    {{ macros.campo1('altura', 'Ingrese el valor', 'number') }}
+
+    {{ macros.campo1('radio', 'Ingrese el valor', 'number') }}
+
+    {{ macros.campo1('apotema', 'Ingrese el valor', 'number') }}
+
+    <button type="submit" class="btn btn-primary">Calcular</button>
+
+</form>
+<div >
+
+    {% if resultado_area %}
+        <p >Resultado: {{ resultado_area }}</p>
+
+    {% endif %}
+</div>
+
+{% endblock %}
